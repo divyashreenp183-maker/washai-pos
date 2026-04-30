@@ -1,0 +1,38 @@
+# Git Setup Commands for WashAI Project
+# Run these commands in order after installing Git
+
+# 1. Navigate to project directory
+cd washai
+
+# 2. Initialize Git repository (if not already done)
+git init
+
+# 3. Add all files to staging
+git add .
+
+# 4. Commit the changes
+git commit -m "Complete WashAI POS system with all AI features
+
+- AI-powered Laundry POS System for Indian market
+- All 7 core modules implemented:
+  * POS/New Order screen with service catalog
+  * AI Garment Scanner with Claude Vision API
+  * AI Chat Assistant with streaming responses
+  * Customer Intelligence with churn scoring
+  * Dashboard with Recharts analytics
+  * AI Insights Panel with predictions
+  * Smart Inventory management
+- Indian market specifics: GST, UPI, WhatsApp support
+- Claude API integration with proxy server
+- Responsive dark theme design
+- Production-ready build configuration"
+
+# 5. Add remote repository (replace with your actual repo URL)
+git remote add origin https://github.com/yourusername/washai.git
+
+# 6. Push to GitHub (first time)
+git branch -M main
+git push -u origin main
+
+# 7. For subsequent pushes
+git push origin main
