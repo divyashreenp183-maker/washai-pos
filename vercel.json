@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "name": "washai-laundry-pos",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    },
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/server.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/dist/$1"
+    }
+  ],
+  "env": {
+    "ANTHROPIC_API_KEY": "@anthropic_api_key",
+    "OPENWEATHER_API_KEY": "@openweather_api_key",
+    "WHATSAPP_API_KEY": "@whatsapp_api_key",
+    "WHATSAPP_PHONE_NUMBER_ID": "@whatsapp_phone_number_id",
+    "UPI_MERCHANT_ID": "@upi_merchant_id",
+    "BUSINESS_NAME": "WashAI Laundry",
+    "BUSINESS_ADDRESS": "123 Main Street, Bangalore, India 560001",
+    "BUSINESS_PHONE": "+91 98765 43210",
+    "BUSINESS_EMAIL": "contact@washai.com",
+    "GST_NUMBER": "29AAAPL1234C1ZV",
+    "DEFAULT_CURRENCY": "INR",
+    "GST_RATE": "18"
+  },
+  "functions": {
+    "server.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ]
+}
